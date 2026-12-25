@@ -1,0 +1,2304 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+	<Script file="VuhDoNewOptionsAuraGroups.lua" />
+
+	<Frame name="VuhDoAuraGroupListEntryTemplate" virtual="true">
+		<Size>
+			<AbsDimension x="402" y="22" />
+		</Size>
+		<Frames>
+
+			<Frame name="$parentIcon">
+				<Size>
+					<AbsDimension x="16" y="16" />
+				</Size>
+				<Anchors>
+					<Anchor point="TOPLEFT">
+						<Offset>
+							<AbsDimension x="4" y="-3" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Layers>
+					<Layer>
+						<Texture name="$parentTexture" setAllPoints="true">
+							<TexCoords left="0" right="1" top="0" bottom="1" />
+						</Texture>
+					</Layer>
+				</Layers>
+			</Frame>
+
+			<Frame name="$parentValueLabel" inherits="VuhDoLabelFrameTemplate">
+				<Size>
+					<AbsDimension x="196" y="18" />
+				</Size>
+				<Anchors>
+					<Anchor point="TOPLEFT">
+						<Offset>
+							<AbsDimension x="24" y="0" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Layers>
+					<Layer>
+						<FontString name="$parentLabel" text="" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+						</FontString>
+					</Layer>
+				</Layers>
+			</Frame>
+
+			<Frame name="$parentTypeLabel" inherits="VuhDoLabelFrameTemplate">
+				<Size>
+					<AbsDimension x="80" y="18" />
+				</Size>
+				<Anchors>
+					<Anchor point="TOPLEFT" relativeTo="$parentValueLabel" relativePoint="TOPRIGHT">
+						<Offset>
+							<AbsDimension x="4" y="0" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Layers>
+					<Layer>
+						<FontString name="$parentLabel" text="" justifyH="RIGHT" inherits="VuDoDefaultFontTemplate">
+						</FontString>
+					</Layer>
+				</Layers>
+			</Frame>
+
+			<Button name="$parentBouquetButton" inherits="VuhDoButtonTemplate" text="VUHDO_I18N_AURA_GROUP_ENTRY_BOUQUET" hidden="true">
+				<Size>
+					<AbsDimension x="60" y="20" />
+				</Size>
+				<Anchors>
+					<Anchor point="TOPLEFT" relativeTo="$parentValueLabel" relativePoint="TOPRIGHT">
+						<Offset>
+							<AbsDimension x="30" y="0" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<ButtonText justifyV="TOP" justifyH="RIGHT">
+					<Anchors>
+						<Anchor point="TOPRIGHT" relativePoint="TOPRIGHT">
+							<Offset>
+								<AbsDimension x="-10" y="-6" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+				</ButtonText>
+				<Scripts>
+					<OnClick>
+						VUHDO_auraGroupEntryBouquetButtonClicked(self);
+					</OnClick>
+				</Scripts>
+			</Button>
+
+			<Button name="$parentSpellButton" inherits="VuhDoButtonTemplate" text="VUHDO_I18N_AURA_GROUP_ENTRY_SPELL" hidden="true">
+				<Size>
+					<AbsDimension x="60" y="20" />
+				</Size>
+				<Anchors>
+					<Anchor point="TOPLEFT" relativeTo="$parentValueLabel" relativePoint="TOPRIGHT">
+						<Offset>
+							<AbsDimension x="30" y="0" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<ButtonText justifyV="TOP" justifyH="RIGHT">
+					<Anchors>
+						<Anchor point="TOPRIGHT" relativePoint="TOPRIGHT">
+							<Offset>
+								<AbsDimension x="-10" y="-6" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+				</ButtonText>
+				<Scripts>
+					<OnClick>
+						VUHDO_auraGroupEntrySpellButtonClicked(self);
+					</OnClick>
+				</Scripts>
+			</Button>
+
+			<Button name="$parentRemoveButton" inherits="VuhDoRemoveItemButtonTemplateSmall" text="">
+				<KeyValues>
+					<KeyValue key="skinIconKey" value="icon_cancel" type="string"/>
+					<KeyValue key="skinBadgeOnly" value="true" type="boolean"/>
+				</KeyValues>
+				<Size>
+					<AbsDimension x="20" y="20" />
+				</Size>
+				<Anchors>
+					<Anchor point="RIGHT">
+						<Offset>
+							<AbsDimension x="-24" y="0" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnClick>
+						VUHDO_auraGroupEntryRemoveOnClick(self);
+					</OnClick>
+				</Scripts>
+			</Button>
+
+			<Button name="$parentUpButton" enableMouse="true">
+				<KeyValues>
+					<KeyValue key="skinNormalKey" value="icon_arrow_up" type="string"/>
+				</KeyValues>
+				<Size>
+					<AbsDimension x="20" y="20" />
+				</Size>
+				<Anchors>
+					<Anchor point="RIGHT" relativeTo="$parentRemoveButton" relativePoint="LEFT">
+						<Offset>
+							<AbsDimension x="-2" y="0" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<NormalTexture name="$parentNormalTexture" file="Interface\AddOns\VuhDoOptions\Images\button_up_32_32">
+					<Size>
+						<AbsDimension x="20" y="20" />
+					</Size>
+					<Anchors>
+						<Anchor point="RIGHT" />
+					</Anchors>
+				</NormalTexture>
+				<Scripts>
+					<OnClick>
+						VUHDO_auraGroupEntryUpOnClick(self);
+					</OnClick>
+				</Scripts>
+			</Button>
+
+			<Button name="$parentDownButton" enableMouse="true">
+				<KeyValues>
+					<KeyValue key="skinNormalKey" value="icon_arrow_down" type="string"/>
+				</KeyValues>
+				<Size>
+					<AbsDimension x="20" y="20" />
+				</Size>
+				<Anchors>
+					<Anchor point="RIGHT" relativeTo="$parentUpButton" relativePoint="LEFT">
+						<Offset>
+							<AbsDimension x="-2" y="0" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<NormalTexture name="$parentNormalTexture" file="Interface\AddOns\VuhDoOptions\Images\button_combo_32_32">
+					<Size>
+						<AbsDimension x="20" y="20" />
+					</Size>
+					<Anchors>
+						<Anchor point="RIGHT" />
+					</Anchors>
+				</NormalTexture>
+				<Scripts>
+					<OnClick>
+						VUHDO_auraGroupEntryDownOnClick(self);
+					</OnClick>
+				</Scripts>
+			</Button>
+	
+		</Frames>
+	</Frame>
+
+	<Frame name="VuhDoNewOptionsAuraGroupsTemplate" virtual="true">
+		<Frames>
+
+			<Frame name="$parentStorePanel" inherits="VuhDoPanelTemplate">
+				<Size>
+					<AbsDimension x="518" y="428" />
+				</Size>
+				<Anchors>
+					<Anchor point="TOPLEFT">
+						<Offset>
+							<AbsDimension x="12" y="-12" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Frames>
+
+					<Frame name="$parentSelectLabel" inherits="VuhDoLabelFrameTemplate">
+						<Size>
+							<AbsDimension x="120" y="18" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="12" y="-12" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Layers>
+							<Layer>
+								<FontString name="$parentLabel" text="VUHDO_I18N_AURA_GROUPS" inherits="VuDoDefaultTitleFontTemplate">
+								</FontString>
+							</Layer>
+						</Layers>
+					</Frame>
+
+					<Button name="$parentGroupCombo" inherits="VuhDoScrollComboBoxResizeableTemplate">
+						<Size>
+							<AbsDimension x="220" y="24" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="12" y="-35" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_auraGroupsGroupComboOnLoad(self);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K611);
+							</OnLoad>
+							<OnShow>
+								VUHDO_lnfPatchFont(self, "Text");
+								VUHDO_initAuraGroupsComboModel();
+								VUHDO_lnfComboBoxInitFromModel(self);
+							</OnShow>
+						</Scripts>
+					</Button>
+
+					<Button name="$parentNewButton" inherits="VuhDoButtonTemplate" text="VUHDO_I18N_NEW">
+						<Size>
+							<AbsDimension x="50" y="24" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="$parentGroupCombo" relativePoint="TOPRIGHT">
+								<Offset>
+									<AbsDimension x="18" y="1" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K686);
+							</OnLoad>
+							<OnClick>
+								VUHDO_auraGroupsOnNewGroup();
+							</OnClick>
+						</Scripts>
+					</Button>
+
+					<Button name="$parentCloneButton" inherits="VuhDoButtonTemplate" text="VUHDO_I18N_COPY">
+						<Size>
+							<AbsDimension x="50" y="24" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="$parentNewButton" relativePoint="TOPRIGHT">
+								<Offset>
+									<AbsDimension x="4" y="0" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K687);
+							</OnLoad>
+							<OnClick>
+								if VUHDO_AURA_GROUPS_SELECTED then
+									VUHDO_auraGroupsOnCloneGroup(VUHDO_AURA_GROUPS_SELECTED);
+								end
+							</OnClick>
+						</Scripts>
+					</Button>
+
+					<Button name="$parentDeleteButton" inherits="VuhDoButtonTemplate" text="VUHDO_I18N_DELETE">
+						<Size>
+							<AbsDimension x="50" y="24" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="$parentCloneButton" relativePoint="TOPRIGHT">
+								<Offset>
+									<AbsDimension x="4" y="0" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K688);
+							</OnLoad>
+							<OnClick>
+								if VUHDO_AURA_GROUPS_SELECTED and not VUHDO_isBuiltInAuraGroup(VUHDO_AURA_GROUPS_SELECTED) then
+									VUHDO_auraGroupsOnDeleteGroup(VUHDO_AURA_GROUPS_SELECTED);
+								end
+							</OnClick>
+						</Scripts>
+					</Button>
+
+					<CheckButton name="$parentEnabledCheckButton" text="VUHDO_I18N_ENABLE" inherits="VuhDoCheckButtonTemplate">
+						<Size>
+							<AbsDimension x="80" y="30" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="12" y="-64" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_AURA_GROUPS_ENABLED");
+								VUHDO_lnfCheckButtonOnLoad(self);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K689);
+								self:SetAttribute("custom_function_post", VUHDO_auraGroupsEnabledChanged);
+							</OnLoad>
+						</Scripts>
+					</CheckButton>
+
+					<Frame name="$parentNameLabel" inherits="VuhDoLabelFrameTemplate">
+						<Size>
+							<AbsDimension x="34" y="18" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="$parentEnabledCheckButton" relativePoint="TOPRIGHT">
+								<Offset>
+									<AbsDimension x="-2" y="-2" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Layers>
+							<Layer>
+								<FontString name="$parentLabel" text="VUHDO_I18N_NAME" inherits="VuDoDefaultFontTemplate">
+								</FontString>
+							</Layer>
+						</Layers>
+					</Frame>
+
+					<EditBox name="$parentNameEditBox" inherits="VuhDoEditBoxTemplate" autoFocus="false">
+						<Size>
+							<AbsDimension x="154" y="22" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="$parentNameLabel" relativePoint="TOPRIGHT">
+								<Offset>
+									<AbsDimension x="2" y="-2" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K690);
+							</OnLoad>
+							<OnTextChanged>
+								VUHDO_auraGroupsNameChanged(self);
+							</OnTextChanged>
+							<OnEditFocusLost>
+								VUHDO_auraGroupsNameCommit(self);
+							</OnEditFocusLost>
+							<OnEnterPressed>
+								VUHDO_auraGroupsNameCommit(self);
+								self:ClearFocus();
+							</OnEnterPressed>
+						</Scripts>
+					</EditBox>
+
+					<Frame name="$parentTypeLabel" inherits="VuhDoLabelFrameTemplate">
+						<Size>
+							<AbsDimension x="26" y="18" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="$parentNameEditBox" relativePoint="TOPRIGHT">
+								<Offset>
+									<AbsDimension x="6" y="2" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Layers>
+							<Layer>
+								<FontString name="$parentLabel" text="VUHDO_I18N_AURA_GROUP_TYPE" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+								</FontString>
+							</Layer>
+						</Layers>
+					</Frame>
+
+					<Button name="$parentTypeCombo" inherits="VuhDoComboBoxTemplate">
+						<Size>
+							<AbsDimension x="72" y="24" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="$parentTypeLabel" relativePoint="TOPRIGHT">
+								<Offset>
+									<AbsDimension x="0" y="0" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_setComboModel(self, "VUHDO_AURA_GROUPS_TYPE_SELECTED", VUHDO_AURA_GROUP_TYPE_OPTIONS, VUHDO_I18N_AURA_GROUP_TYPE);
+								self:SetAttribute("custom_function", VUHDO_auraGroupsTypeChanged);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K691);
+							</OnLoad>
+							<OnShow>
+								VUHDO_lnfPatchFont(self, "Text");
+								VUHDO_lnfComboBoxInitFromModel(self);
+							</OnShow>
+						</Scripts>
+					</Button>
+
+					<Frame name="$parentShowOnLabel" inherits="VuhDoLabelFrameTemplate">
+						<Size>
+							<AbsDimension x="44" y="18" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="$parentTypeCombo" relativePoint="TOPRIGHT">
+								<Offset>
+									<AbsDimension x="4" y="0" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Layers>
+							<Layer>
+								<FontString name="$parentLabel" text="VUHDO_I18N_AURA_SHOW_ON" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+								</FontString>
+							</Layer>
+						</Layers>
+					</Frame>
+
+					<Button name="$parentShowOnCombo" inherits="VuhDoComboBoxTemplate">
+						<Size>
+							<AbsDimension x="82" y="24" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="$parentShowOnLabel" relativePoint="TOPRIGHT">
+								<Offset>
+									<AbsDimension x="0" y="0" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_setComboModel(self, "VUHDO_AURA_GROUPS_SHOW_ON", VUHDO_AURA_GROUPS_SHOW_ON_OPTIONS, VUHDO_I18N_AURA_SHOW_ON);
+
+								self:SetAttribute("custom_function", VUHDO_auraGroupsShowOnChanged);
+
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K896);
+							</OnLoad>
+							<OnShow>
+								VUHDO_lnfPatchFont(self, "Text");
+
+								VUHDO_lnfComboBoxInitFromModel(self);
+							</OnShow>
+						</Scripts>
+					</Button>
+
+					<Frame name="$parentListEntriesPanel" hidden="true">
+						<Size>
+							<AbsDimension x="402" y="176" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="$parentEnabledCheckButton" relativePoint="BOTTOMLEFT">
+								<Offset>
+									<AbsDimension x="0" y="-8" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Frames>
+
+							<ScrollFrame name="$parentEntryScroll" inherits="VuhDoScrollPanelTemplate2">
+								<Size>
+									<AbsDimension x="402" y="110" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT">
+										<Offset>
+											<AbsDimension x="0" y="0" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<ScrollChild>
+									<Frame name="$parentEntryScrollChild">
+										<Size>
+											<AbsDimension x="402" y="110" />
+										</Size>
+									</Frame>
+								</ScrollChild>
+							</ScrollFrame>
+
+							<CheckButton name="$parentStrictOrderCheckButton" text="VUHDO_I18N_AURA_GROUP_STRICT_ORDER" inherits="VuhDoCheckButtonTemplate">
+								<Size>
+									<AbsDimension x="80" y="36" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentEntryScroll" relativePoint="TOPRIGHT">
+										<Offset>
+											<AbsDimension x="17" y="0" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_lnfSetModel(self, "VUHDO_AURA_GROUPS_STRICT_ORDER");
+										VUHDO_lnfCheckButtonOnLoad(self);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K926);
+										self:SetAttribute("custom_function_post", VUHDO_auraGroupsStrictOrderChanged);
+									</OnLoad>
+								</Scripts>
+							</CheckButton>
+
+							<Frame name="$parentNewEntryPanel">
+								<Size>
+									<AbsDimension x="360" y="52" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentEntryScroll" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="0" y="-6" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Frames>
+
+									<Button name="$parentNewSpellCombo" inherits="VuhDoEditComboBoxResizeableTemplate">
+										<Size>
+											<AbsDimension x="260" y="22" />
+										</Size>
+										<Anchors>
+											<Anchor point="TOPLEFT">
+												<Offset>
+													<AbsDimension x="0" y="0" />
+												</Offset>
+											</Anchor>
+										</Anchors>
+										<Scripts>
+											<OnLoad>
+												VUHDO_initResizeableEditCombo(self);
+
+												self.prohibitCloseExtensions = true;
+
+												VUHDO_setComboModel(self, "VUHDO_AURA_GROUPS_ADD_SPELL_SELECTED", VUHDO_AURA_GROUPS_ADD_SPELL_COMBO_MODEL);
+												VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K692);
+
+												VUHDO_lnfAutoCompleteAttach(_G[self:GetName() .. "EditBox"], VUHDO_LF_AUTOCOMPLETE_AURAS);
+											</OnLoad>
+											<OnShow>
+												VUHDO_lnfPatchFont(self, "EditBox");
+												VUHDO_lnfComboBoxInitFromModel(self);
+											</OnShow>
+										</Scripts>
+									</Button>
+
+									<Button name="$parentAddSpellButton" inherits="VuhDoButtonTemplate" text="VUHDO_I18N_AURA_GROUP_ADD_SPELL">
+										<Size>
+											<AbsDimension x="80" y="22" />
+										</Size>
+										<Anchors>
+											<Anchor point="TOPLEFT" relativeTo="$parentNewSpellCombo" relativePoint="TOPRIGHT">
+												<Offset>
+													<AbsDimension x="4" y="0" />
+												</Offset>
+											</Anchor>
+										</Anchors>
+										<Scripts>
+											<OnLoad>
+												VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K693);
+											</OnLoad>
+											<OnClick>
+												VUHDO_auraGroupsListAddSpell();
+											</OnClick>
+										</Scripts>
+									</Button>
+
+									<Button name="$parentNewBouquetCombo" inherits="VuhDoScrollComboBoxResizeableTemplate">
+										<Size>
+											<AbsDimension x="260" y="24" />
+										</Size>
+										<Anchors>
+											<Anchor point="TOPLEFT" relativeTo="$parentNewSpellCombo" relativePoint="BOTTOMLEFT">
+												<Offset>
+													<AbsDimension x="0" y="-6" />
+												</Offset>
+											</Anchor>
+										</Anchors>
+										<Scripts>
+											<OnLoad>
+												VUHDO_initResizeableScrollCombo(self);
+
+												VUHDO_setComboModel(self, "VUHDO_AURA_GROUPS_NEW_BOUQUET_SELECTED", VUHDO_BOUQET_COMBO_MODEL, VUHDO_I18N_AURA_GROUP_ADD_BOUQUET);
+												VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K694);
+											</OnLoad>
+											<OnShow>
+												VUHDO_lnfPatchFont(self, "Text");
+												VUHDO_lnfComboBoxInitFromModel(self);
+											</OnShow>
+										</Scripts>
+									</Button>
+
+									<Button name="$parentAddBouquetButton" inherits="VuhDoButtonTemplate" text="VUHDO_I18N_AURA_GROUP_ADD_BOUQUET">
+										<Size>
+											<AbsDimension x="80" y="22" />
+										</Size>
+										<Anchors>
+											<Anchor point="TOPLEFT" relativeTo="$parentNewBouquetCombo" relativePoint="TOPRIGHT">
+												<Offset>
+													<AbsDimension x="4" y="0" />
+												</Offset>
+											</Anchor>
+										</Anchors>
+										<Scripts>
+											<OnLoad>
+												VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K695);
+											</OnLoad>
+											<OnClick>
+												VUHDO_auraGroupsListAddBouquet();
+											</OnClick>
+										</Scripts>
+									</Button>
+
+									<Button name="$parentAddEmptyButton" inherits="VuhDoButtonTemplate" text="VUHDO_I18N_AURA_GROUP_ADD_EMPTY">
+										<Size>
+											<AbsDimension x="80" y="22" />
+										</Size>
+										<Anchors>
+											<Anchor point="TOPLEFT" relativeTo="$parentAddSpellButton" relativePoint="TOPRIGHT">
+												<Offset>
+													<AbsDimension x="4" y="0" />
+												</Offset>
+											</Anchor>
+										</Anchors>
+										<Scripts>
+											<OnLoad>
+												VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K696);
+											</OnLoad>
+											<OnClick>
+												VUHDO_auraGroupsListAddEmpty();
+											</OnClick>
+										</Scripts>
+									</Button>
+
+								</Frames>
+							</Frame>
+
+						</Frames>
+					</Frame>
+
+					<Frame name="$parentAurasLabel" inherits="VuhDoLabelFrameTemplate">
+						<Size>
+							<AbsDimension x="130" y="18" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="$parentEnabledCheckButton" relativePoint="BOTTOMLEFT">
+								<Offset>
+									<AbsDimension x="0" y="-4" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Layers>
+							<Layer>
+								<FontString name="$parentLabel" text="VUHDO_I18N_AURA_AURAS" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+								</FontString>
+							</Layer>
+						</Layers>
+					</Frame>
+
+					<Frame name="$parentPresetLabel" inherits="VuhDoLabelFrameTemplate">
+						<Size>
+							<AbsDimension x="130" y="18" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="$parentAurasLabel" relativePoint="TOPRIGHT">
+								<Offset>
+									<AbsDimension x="10" y="0" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Layers>
+							<Layer>
+								<FontString name="$parentLabel" text="VUHDO_I18N_AURA_PRESET" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+								</FontString>
+							</Layer>
+						</Layers>
+					</Frame>
+
+					<Button name="$parentAurasCombo" inherits="VuhDoComboBoxTemplate">
+						<Size>
+							<AbsDimension x="130" y="24" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="$parentAurasLabel" relativePoint="BOTTOMLEFT">
+								<Offset>
+									<AbsDimension x="0" y="-4" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_setComboModel(self, "VUHDO_AURA_GROUPS_AURAS_SELECTED", VUHDO_AURA_AURAS_OPTIONS, VUHDO_I18N_AURA_AURAS);
+								self:SetAttribute("custom_function", VUHDO_auraGroupsAurasChanged);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K863);
+							</OnLoad>
+							<OnShow>
+								VUHDO_lnfPatchFont(self, "Text");
+								VUHDO_lnfComboBoxInitFromModel(self);
+							</OnShow>
+						</Scripts>
+					</Button>
+
+					<Button name="$parentPresetCombo" inherits="VuhDoComboBoxTemplate">
+						<Size>
+							<AbsDimension x="130" y="24" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="$parentPresetLabel" relativePoint="BOTTOMLEFT">
+								<Offset>
+									<AbsDimension x="0" y="-4" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_setComboModel(self, "VUHDO_AURA_GROUPS_PRESET_SELECTED", VUHDO_AURA_PRESET_OPTIONS, VUHDO_I18N_AURA_PRESET);
+								self:SetAttribute("custom_function", VUHDO_auraGroupsPresetChanged);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K864);
+							</OnLoad>
+							<OnShow>
+								VUHDO_lnfPatchFont(self, "Text");
+								VUHDO_lnfComboBoxInitFromModel(self);
+							</OnShow>
+						</Scripts>
+					</Button>
+
+					<Frame name="$parentConditionsPanel" hidden="true">
+						<Size>
+							<AbsDimension x="420" y="122" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="$parentAurasCombo" relativePoint="BOTTOMLEFT">
+								<Offset>
+									<AbsDimension x="0" y="-4" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Frames>
+
+							<Frame name="$parentConditionsAnyLabel" inherits="VuhDoLabelFrameTemplate" enableMouse="true">
+								<Size>
+									<AbsDimension x="130" y="18" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" />
+								</Anchors>
+								<Layers>
+									<Layer>
+										<FontString name="$parentLabel" text="VUHDO_I18N_AURA_CONDITIONS_ANY" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+										</FontString>
+									</Layer>
+								</Layers>
+								<Scripts>
+									<OnLoad>
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K860);
+									</OnLoad>
+									<OnEnter>VUHDO_lnfShowTooltip(self)</OnEnter>
+									<OnLeave>VUHDO_lnfHideTooltip(self)</OnLeave>
+								</Scripts>
+							</Frame>
+
+							<Button name="$parentConditionsMatchAnyCombo" inherits="VuhDoComboBoxTemplate">
+								<Size>
+									<AbsDimension x="130" y="24" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentConditionsAnyLabel" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="0" y="-4" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_setComboModel(self, "VUHDO_AURA_GROUPS_CONDITIONS.matchAny", VUHDO_AURA_CONDITION_COMBO_MODEL, VUHDO_I18N_AURA_CONDITIONS_ANY);
+										self:SetAttribute("custom_function", VUHDO_auraGroupsConditionsChanged);
+										self:SetAttribute("disabled_function", VUHDO_auraGroupsIsConditionEntryDisabled);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K860);
+									</OnLoad>
+									<OnShow>
+										VUHDO_lnfPatchFont(self, "Text");
+										VUHDO_lnfComboBoxInitFromModel(self);
+									</OnShow>
+								</Scripts>
+							</Button>
+
+							<Frame name="$parentConditionsAllLabel" inherits="VuhDoLabelFrameTemplate" enableMouse="true">
+								<Size>
+									<AbsDimension x="130" y="18" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentConditionsAnyLabel" relativePoint="TOPRIGHT">
+										<Offset>
+											<AbsDimension x="10" y="0" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Layers>
+									<Layer>
+										<FontString name="$parentLabel" text="VUHDO_I18N_AURA_CONDITIONS_ALL" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+										</FontString>
+									</Layer>
+								</Layers>
+								<Scripts>
+									<OnLoad>
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K861);
+									</OnLoad>
+									<OnEnter>VUHDO_lnfShowTooltip(self)</OnEnter>
+									<OnLeave>VUHDO_lnfHideTooltip(self)</OnLeave>
+								</Scripts>
+							</Frame>
+
+							<Button name="$parentConditionsMatchAllCombo" inherits="VuhDoComboBoxTemplate">
+								<Size>
+									<AbsDimension x="130" y="24" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentConditionsAllLabel" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="0" y="-4" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_setComboModel(self, "VUHDO_AURA_GROUPS_CONDITIONS.matchAll", VUHDO_AURA_CONDITION_COMBO_MODEL, VUHDO_I18N_AURA_CONDITIONS_ALL);
+										self:SetAttribute("custom_function", VUHDO_auraGroupsConditionsChanged);
+										self:SetAttribute("disabled_function", VUHDO_auraGroupsIsConditionEntryDisabled);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K861);
+									</OnLoad>
+									<OnShow>
+										VUHDO_lnfPatchFont(self, "Text");
+										VUHDO_lnfComboBoxInitFromModel(self);
+									</OnShow>
+								</Scripts>
+							</Button>
+
+							<Frame name="$parentConditionsNeverLabel" inherits="VuhDoLabelFrameTemplate" enableMouse="true">
+								<Size>
+									<AbsDimension x="130" y="18" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentConditionsAllLabel" relativePoint="TOPRIGHT">
+										<Offset>
+											<AbsDimension x="10" y="0" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Layers>
+									<Layer>
+										<FontString name="$parentLabel" text="VUHDO_I18N_AURA_NEVER_SHOW" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+										</FontString>
+									</Layer>
+								</Layers>
+								<Scripts>
+									<OnLoad>
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K865);
+									</OnLoad>
+									<OnEnter>VUHDO_lnfShowTooltip(self)</OnEnter>
+									<OnLeave>VUHDO_lnfHideTooltip(self)</OnLeave>
+								</Scripts>
+							</Frame>
+
+							<Button name="$parentConditionsNeverShowCombo" inherits="VuhDoComboBoxTemplate">
+								<Size>
+									<AbsDimension x="130" y="24" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentConditionsNeverLabel" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="0" y="-4" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_setComboModel(self, "VUHDO_AURA_GROUPS_CONDITIONS.neverShow", VUHDO_AURA_CONDITION_COMBO_MODEL, VUHDO_I18N_AURA_NEVER_SHOW);
+										self:SetAttribute("custom_function", VUHDO_auraGroupsConditionsChanged);
+										self:SetAttribute("disabled_function", VUHDO_auraGroupsIsConditionEntryDisabled);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K865);
+									</OnLoad>
+									<OnShow>
+										VUHDO_lnfPatchFont(self, "Text");
+										VUHDO_lnfComboBoxInitFromModel(self);
+									</OnShow>
+								</Scripts>
+							</Button>
+
+							<Frame name="$parentConditionsBranchHintLabel" inherits="VuhDoLabelFrameTemplate">
+								<Size>
+									<AbsDimension x="400" y="18" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentConditionsMatchAnyCombo" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="0" y="-4" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Layers>
+									<Layer>
+										<FontString name="$parentLabel" text="" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+										</FontString>
+									</Layer>
+								</Layers>
+							</Frame>
+
+							<Frame name="$parentDurationLabel" inherits="VuhDoLabelFrameTemplate">
+								<Size>
+									<AbsDimension x="130" y="18" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentConditionsBranchHintLabel" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="0" y="-4" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Layers>
+									<Layer>
+										<FontString name="$parentLabel" text="VUHDO_I18N_AURA_DURATION" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+										</FontString>
+									</Layer>
+								</Layers>
+							</Frame>
+
+							<Button name="$parentDurationCombo" inherits="VuhDoComboBoxTemplate">
+								<Size>
+									<AbsDimension x="130" y="24" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentDurationLabel" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="0" y="-4" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_setComboModel(self, "VUHDO_AURA_GROUPS_DURATION_SELECTED", VUHDO_AURA_DURATION_OPTIONS, VUHDO_I18N_AURA_DURATION);
+										self:SetAttribute("custom_function", VUHDO_auraGroupsDurationChanged);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K866);
+									</OnLoad>
+									<OnShow>
+										VUHDO_lnfPatchFont(self, "Text");
+										VUHDO_lnfComboBoxInitFromModel(self);
+									</OnShow>
+								</Scripts>
+							</Button>
+
+							<Frame name="$parentExcludeDispelLabel" inherits="VuhDoLabelFrameTemplate">
+								<Size>
+									<AbsDimension x="150" y="18" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentDurationLabel" relativePoint="TOPRIGHT">
+										<Offset>
+											<AbsDimension x="10" y="0" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Layers>
+									<Layer>
+										<FontString name="$parentLabel" text="VUHDO_I18N_AURA_EXCLUDE_DISPEL" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+										</FontString>
+									</Layer>
+								</Layers>
+							</Frame>
+
+							<Button name="$parentExcludeDispelCombo" inherits="VuhDoComboBoxTemplate">
+								<Size>
+									<AbsDimension x="150" y="24" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentExcludeDispelLabel" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="0" y="-4" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_setComboModel(self, "VUHDO_AURA_GROUPS_CONDITIONS.excludeDispel", VUHDO_AURA_EXCLUDE_DISPEL_OPTIONS, VUHDO_I18N_AURA_EXCLUDE_DISPEL);
+										self:SetAttribute("custom_function", VUHDO_auraGroupsConditionsChanged);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K867);
+									</OnLoad>
+									<OnShow>
+										VUHDO_lnfPatchFont(self, "Text");
+										VUHDO_lnfComboBoxInitFromModel(self);
+									</OnShow>
+								</Scripts>
+							</Button>
+
+						</Frames>
+					</Frame>
+
+					<Frame name="$parentColorTypeLabel" inherits="VuhDoLabelFrameTemplate">
+						<Size>
+							<AbsDimension x="120" y="18" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="$parentConditionsPanel" relativePoint="BOTTOMLEFT">
+								<Offset>
+									<AbsDimension x="0" y="-4" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Layers>
+							<Layer>
+								<FontString name="$parentLabel" text="VUHDO_I18N_AURA_COLOR_TYPE" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+								</FontString>
+							</Layer>
+						</Layers>
+					</Frame>
+
+					<Button name="$parentColorTypeCombo" inherits="VuhDoComboBoxTemplate">
+						<Size>
+							<AbsDimension x="120" y="24" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="$parentColorTypeLabel" relativePoint="BOTTOMLEFT">
+								<Offset>
+									<AbsDimension x="0" y="-2" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_setComboModel(self, "VUHDO_AURA_GROUPS_COLOR_TYPE", VUHDO_AURA_GROUPS_COLOR_TYPE_OPTIONS, VUHDO_I18N_AURA_COLOR_TYPE);
+								self:SetAttribute("custom_function", VUHDO_auraGroupsColorTypeChanged);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K615);
+							</OnLoad>
+							<OnShow>
+								VUHDO_lnfPatchFont(self, "Text");
+							</OnShow>
+						</Scripts>
+					</Button>
+
+					<CheckButton name="$parentCanColorBarCheckButton" text="VUHDO_I18N_AURA_COLOR_BAR" inherits="VuhDoCheckButtonTemplate">
+						<Size>
+							<AbsDimension x="88" y="30" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="$parentColorTypeCombo" relativePoint="BOTTOMLEFT">
+								<Offset>
+									<AbsDimension x="0" y="-6" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_AURA_GROUPS_CAN_COLOR_BAR");
+								VUHDO_lnfCheckButtonOnLoad(self);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K697);
+								self:SetAttribute("custom_function_post", VUHDO_auraGroupsCanColorBarChanged);
+							</OnLoad>
+						</Scripts>
+					</CheckButton>
+
+					<CheckButton name="$parentCanColorTextCheckButton" text="VUHDO_I18N_AURA_COLOR_TEXT" inherits="VuhDoCheckButtonTemplate">
+						<Size>
+							<AbsDimension x="92" y="30" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="$parentCanColorBarCheckButton" relativePoint="TOPRIGHT">
+								<Offset>
+									<AbsDimension x="0" y="0" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_AURA_GROUPS_CAN_COLOR_TEXT");
+								VUHDO_lnfCheckButtonOnLoad(self);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K698);
+								self:SetAttribute("custom_function_post", VUHDO_auraGroupsCanColorTextChanged);
+							</OnLoad>
+						</Scripts>
+					</CheckButton>
+
+					<Frame name="$parentCustomColorTexture" inherits="VuhDoColorSwatchTexture">
+						<Size>
+							<AbsDimension x="88" y="32" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="$parentCanColorTextCheckButton" relativePoint="TOPRIGHT">
+								<Offset>
+									<AbsDimension x="2" y="-2" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K616);
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Button name="$parentGlowBarStyleCombo" inherits="VuhDoComboBoxTemplate">
+						<Size>
+							<AbsDimension x="110" y="24" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="$parentCustomColorTexture" relativePoint="TOPRIGHT">
+								<Offset>
+									<AbsDimension x="10" y="-2" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_setComboModel(self, "VUHDO_AURA_GROUPS_GLOW_BAR_STYLE", VUHDO_GLOW_STYLE_COMBO_MODEL, VUHDO_I18N_AURA_GLOW_BAR);
+								self["isGlow"] = true;
+								self:SetAttribute("custom_function_post", VUHDO_auraGroupsGlowBarStyleChanged);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K779);
+							</OnLoad>
+							<OnShow>
+								VUHDO_lnfPatchFont(self, "Text");
+								VUHDO_initGlowStyleComboModel();
+								VUHDO_lnfComboBoxInitFromModel(self);
+							</OnShow>
+						</Scripts>
+					</Button>
+
+					<Frame name="$parentGlowBarColorTexture" inherits="VuhDoColorSwatchTexture">
+						<Size>
+							<AbsDimension x="88" y="32" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="$parentGlowBarStyleCombo" relativePoint="TOPRIGHT">
+								<Offset>
+									<AbsDimension x="10" y="2" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnMouseDown>
+								VUHDO_lnfColorSwatchShowColorPicker(self, button);
+							</OnMouseDown>
+							<OnLoad>
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K780);
+								VUHDO_lnfAddConstraint(self, VUHDO_LF_CONSTRAINT_DISABLE, "VUHDO_AURA_GROUPS_GLOW_BAR_STYLE", "none");
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentPrioritySlider" inherits="VuhDoHSliderTemplate">
+						<Size>
+							<AbsDimension x="200" y="20" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="$parentCanColorBarCheckButton" relativePoint="BOTTOMLEFT">
+								<Offset>
+									<AbsDimension x="0" y="-14" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_AURA_GROUPS_PRIORITY");
+								VUHDO_lnfSliderOnLoad(self, VUHDO_I18N_PRIORITY, 1, 100, "", 1);
+								self:SetAttribute("custom_function_post", VUHDO_auraGroupsPriorityChanged);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K614);
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Button name="$parentSoundsButton" inherits="VuhDoButtonTemplate" text="VUHDO_I18N_SOUNDS">
+						<Size>
+							<AbsDimension x="80" y="26" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="$parentPrioritySlider" relativePoint="TOPRIGHT">
+								<Offset>
+									<AbsDimension x="12" y="4" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K934);
+							</OnLoad>
+							<OnClick>
+								VUHDO_auraGroupsSoundsClicked();
+							</OnClick>
+						</Scripts>
+					</Button>
+
+					<Button name="$parentIgnoreListButton" inherits="VuhDoButtonTemplate" text="VUHDO_I18N_IGNORE_LIST" hidden="true">
+						<Size>
+							<AbsDimension x="70" y="26" />
+						</Size>
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="$parentPrioritySlider" relativePoint="BOTTOMLEFT">
+								<Offset>
+									<AbsDimension x="0" y="-4" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K868);
+							</OnLoad>
+							<OnClick>
+								VUHDO_auraGroupsIgnoreListShow();
+							</OnClick>
+						</Scripts>
+					</Button>
+
+				</Frames>
+			</Frame>
+
+			<Frame name="$parentIgnoreListSettingsFrame" inherits="VuhDoFrameTemplate" frameStrata="TOOLTIP" enableMouse="true" hidden="true">
+				<Size>
+					<AbsDimension x="518" y="428" />
+				</Size>
+				<Anchors>
+					<Anchor point="TOPLEFT" relativeTo="$parentStorePanel" relativePoint="TOPLEFT">
+						<Offset>
+							<AbsDimension x="0" y="0" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Frames>
+					<Frame name="$parentRootPane" setAllPoints="true" inherits="VuhDoPanelTemplate">
+						<Frames>
+
+							<Frame name="$parentIgnoreLabel" inherits="VuhDoLabelFrameTemplate">
+								<Size>
+									<AbsDimension x="120" y="24" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT">
+										<Offset>
+											<AbsDimension x="13" y="-12" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Layers>
+									<Layer>
+										<FontString name="$parentLabel" text="VUHDO_I18N_IGNORE_LIST" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+										</FontString>
+									</Layer>
+								</Layers>
+							</Frame>
+
+							<Button name="$parentIgnoreCombo" hidden="false" inherits="VuhDoEditComboBoxTemplate">
+								<Size>
+									<AbsDimension x="250" y="18" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentIgnoreLabel" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="8" y="-18" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										self.prohibitCloseExtensions = true;
+
+										VUHDO_setComboModel(self, "VUHDO_AURA_GROUPS_IGNORE_SELECTED", VUHDO_AURA_GROUPS_IGNORE_COMBO_MODEL);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K699);
+
+										VUHDO_lnfAutoCompleteAttach(_G[self:GetName() .. "EditBox"], VUHDO_LF_AUTOCOMPLETE_AURAS, true);
+									</OnLoad>
+								</Scripts>
+							</Button>
+
+							<Button name="$parentIgnoreAddButton" inherits="VuhDoButtonTemplate" text="VUHDO_I18N_SAVE">
+								<Size>
+									<AbsDimension x="80" y="26" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentIgnoreCombo" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="0" y="0" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K700);
+									</OnLoad>
+									<OnClick>
+										VUHDO_auraGroupsIgnoreAdd();
+									</OnClick>
+								</Scripts>
+							</Button>
+
+							<Button name="$parentIgnoreDeleteButton" inherits="VuhDoButtonTemplate" text="VUHDO_I18N_DELETE">
+								<Size>
+									<AbsDimension x="80" y="26" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentIgnoreCombo" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="92" y="0" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K701);
+									</OnLoad>
+									<OnClick>
+										VUHDO_auraGroupsIgnoreDelete();
+									</OnClick>
+								</Scripts>
+							</Button>
+
+							<Button name="$parentOkayButton" inherits="VuhDoButtonTemplate" text="VUHDO_I18N_OKAY">
+								<Size>
+									<AbsDimension x="80" y="26" />
+								</Size>
+								<Anchors>
+									<Anchor point="BOTTOMRIGHT">
+										<Offset>
+											<AbsDimension x="-13" y="13" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnClick>
+										VUHDO_auraGroupsIgnoreListHide();
+									</OnClick>
+								</Scripts>
+							</Button>
+
+						</Frames>
+					</Frame>
+				</Frames>
+			</Frame>
+
+			<Frame name="$parentSoundSettingsFrame" inherits="VuhDoFrameTemplate" frameStrata="TOOLTIP" enableMouse="true" hidden="true">
+				<Size>
+					<AbsDimension x="176" y="332" />
+				</Size>
+				<Anchors>
+					<Anchor point="BOTTOMRIGHT" relativeTo="$parentStorePanelSoundsButton" relativePoint="TOPRIGHT">
+						<Offset>
+							<AbsDimension x="0" y="4" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Frames>
+					<Frame name="$parentRootPane" setAllPoints="true" inherits="VuhDoPanelTemplate">
+						<Frames>
+
+							<Frame name="$parentTitleLabel" inherits="VuhDoLabelFrameTemplate">
+								<Size>
+									<AbsDimension x="150" y="18" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT">
+										<Offset>
+											<AbsDimension x="13" y="-12" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Layers>
+									<Layer>
+										<FontString name="$parentLabel" text="VUHDO_I18N_SOUNDS" inherits="VuDoDefaultTitleFontTemplate">
+										</FontString>
+									</Layer>
+								</Layers>
+							</Frame>
+
+							<Frame name="$parentSoundAddedLabel" inherits="VuhDoLabelFrameTemplate">
+								<Size>
+									<AbsDimension x="150" y="18" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentTitleLabel" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="0" y="-6" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Layers>
+									<Layer>
+										<FontString name="$parentLabel" text="VUHDO_I18N_AURA_SOUND_ADDED" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+										</FontString>
+									</Layer>
+								</Layers>
+							</Frame>
+
+							<Button name="$parentSoundAddedCombo" inherits="VuhDoScrollComboBoxResizeableTemplate">
+								<Size>
+									<AbsDimension x="150" y="24" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentSoundAddedLabel" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="0" y="-2" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_initResizeableScrollCombo(self);
+
+										VUHDO_setComboModel(self, "VUHDO_AURA_GROUPS_SOUND_ADDED", VUHDO_AURA_GROUPS_SOUND_COMBO_MODEL);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K778);
+										self:SetAttribute("custom_function", VUHDO_auraGroupsSoundAddedSelect);
+									</OnLoad>
+									<OnShow>
+										VUHDO_lnfPatchFont(self, "Text");
+										VUHDO_lnfComboBoxInitFromModel(self);
+									</OnShow>
+								</Scripts>
+							</Button>
+
+							<Frame name="$parentSoundStacksLabel" inherits="VuhDoLabelFrameTemplate">
+								<Size>
+									<AbsDimension x="150" y="18" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentSoundAddedCombo" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="0" y="-6" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Layers>
+									<Layer>
+										<FontString name="$parentLabel" text="VUHDO_I18N_AURA_SOUND_STACKS" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+										</FontString>
+									</Layer>
+								</Layers>
+							</Frame>
+
+							<Button name="$parentSoundStacksCombo" inherits="VuhDoScrollComboBoxResizeableTemplate">
+								<Size>
+									<AbsDimension x="150" y="24" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentSoundStacksLabel" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="0" y="-2" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_initResizeableScrollCombo(self);
+
+										VUHDO_setComboModel(self, "VUHDO_AURA_GROUPS_SOUND_STACKS", VUHDO_AURA_GROUPS_SOUND_COMBO_MODEL);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K936);
+										self:SetAttribute("custom_function", VUHDO_auraGroupsSoundStacksSelect);
+									</OnLoad>
+									<OnShow>
+										VUHDO_lnfPatchFont(self, "Text");
+										VUHDO_lnfComboBoxInitFromModel(self);
+									</OnShow>
+								</Scripts>
+							</Button>
+
+							<Frame name="$parentSoundRemovedLabel" inherits="VuhDoLabelFrameTemplate">
+								<Size>
+									<AbsDimension x="150" y="18" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentSoundStacksCombo" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="0" y="-6" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Layers>
+									<Layer>
+										<FontString name="$parentLabel" text="VUHDO_I18N_AURA_SOUND_REMOVED" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+										</FontString>
+									</Layer>
+								</Layers>
+							</Frame>
+
+							<Button name="$parentSoundRemovedCombo" inherits="VuhDoScrollComboBoxResizeableTemplate">
+								<Size>
+									<AbsDimension x="150" y="24" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentSoundRemovedLabel" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="0" y="-2" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_initResizeableScrollCombo(self);
+
+										VUHDO_setComboModel(self, "VUHDO_AURA_GROUPS_SOUND_REMOVED", VUHDO_AURA_GROUPS_SOUND_COMBO_MODEL);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K937);
+										self:SetAttribute("custom_function", VUHDO_auraGroupsSoundRemovedSelect);
+									</OnLoad>
+									<OnShow>
+										VUHDO_lnfPatchFont(self, "Text");
+										VUHDO_lnfComboBoxInitFromModel(self);
+									</OnShow>
+								</Scripts>
+							</Button>
+
+							<Frame name="$parentThrottleSlider" inherits="VuhDoHSliderTemplate">
+								<Size>
+									<AbsDimension x="150" y="32" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentSoundRemovedCombo" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="0" y="-14" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_lnfSetModel(self, "VUHDO_AURA_GROUPS_SOUND_THROTTLE");
+										VUHDO_lnfSliderOnLoad(self, VUHDO_I18N_AURA_SOUND_THROTTLE, 0, 5, " s", 0.5);
+										self:SetAttribute("custom_function_post", VUHDO_auraGroupsSoundThrottleChanged);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K938);
+									</OnLoad>
+								</Scripts>
+							</Frame>
+
+							<Frame name="$parentChannelLabel" inherits="VuhDoLabelFrameTemplate">
+								<Size>
+									<AbsDimension x="150" y="18" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentThrottleSlider" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="0" y="-6" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Layers>
+									<Layer>
+										<FontString name="$parentLabel" text="VUHDO_I18N_AURA_SOUND_CHANNEL" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+										</FontString>
+									</Layer>
+								</Layers>
+							</Frame>
+
+							<Button name="$parentChannelCombo" inherits="VuhDoComboBoxTemplate">
+								<Size>
+									<AbsDimension x="150" y="24" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentChannelLabel" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="0" y="-2" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_setComboModel(self, "VUHDO_AURA_GROUPS_SOUND_CHANNEL", VUHDO_AURA_GROUPS_SOUND_CHANNEL_COMBO_MODEL);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K939);
+										self:SetAttribute("custom_function", VUHDO_auraGroupsSoundChannelSelect);
+									</OnLoad>
+									<OnShow>
+										VUHDO_lnfPatchFont(self, "Text");
+										VUHDO_lnfComboBoxInitFromModel(self);
+									</OnShow>
+								</Scripts>
+							</Button>
+
+							<Button name="$parentOkayButton" inherits="VuhDoOkayButtonTemplate">
+								<Anchors>
+									<Anchor point="BOTTOMRIGHT">
+										<Offset>
+											<AbsDimension x="-13" y="13" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnClick>
+										VUHDO_auraGroupsSoundsHide();
+									</OnClick>
+								</Scripts>
+							</Button>
+
+						</Frames>
+					</Frame>
+				</Frames>
+			</Frame>
+
+			<Frame name="$parentSpellEntrySettingsFrame" inherits="VuhDoFrameTemplate" frameStrata="TOOLTIP" enableMouse="true" hidden="true">
+				<Size>
+					<AbsDimension x="518" y="428" />
+				</Size>
+				<Anchors>
+					<Anchor point="TOPLEFT" relativeTo="$parentStorePanel" relativePoint="TOPLEFT">
+						<Offset>
+							<AbsDimension x="0" y="0" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Frames>
+					<Frame name="$parentRootPane" setAllPoints="true" inherits="VuhDoPanelTemplate">
+						<Frames>
+
+							<Frame name="$parentTitleLabel" inherits="VuhDoLabelFrameTemplate">
+								<Size>
+									<AbsDimension x="400" y="18" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT">
+										<Offset>
+											<AbsDimension x="13" y="-12" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Layers>
+									<Layer>
+										<FontString name="$parentLabel" text="VUHDO_I18N_SPELL_SETTINGS" inherits="VuDoDefaultTitleFontTemplate">
+										</FontString>
+									</Layer>
+								</Layers>
+							</Frame>
+
+							<Frame name="$parentPreviewPanel">
+								<Size>
+									<AbsDimension x="60" y="60" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPRIGHT" relativeTo="$parentTitleLabel" relativePoint="BOTTOMRIGHT">
+										<Offset>
+											<AbsDimension x="0" y="-4" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K777);
+									</OnLoad>
+								</Scripts>
+								<Layers>
+									<Layer level="BACKGROUND">
+										<Texture name="$parentIconTexture" setAllPoints="true">
+											<TexCoords left="0" right="1" top="0" bottom="1" />
+										</Texture>
+									</Layer>
+									<Layer level="OVERLAY">
+										<FontString name="$parentTimerText" inherits="VuDoBigFontTemplate" text="">
+											<Anchors>
+												<Anchor point="CENTER" relativePoint="CENTER">
+													<Offset>
+														<AbsDimension x="0" y="0" />
+													</Offset>
+												</Anchor>
+											</Anchors>
+										</FontString>
+									</Layer>
+								</Layers>
+							</Frame>
+
+							<Frame name="$parentSourceLabel" inherits="VuhDoLabelFrameTemplate">
+								<Size>
+									<AbsDimension x="200" y="18" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT">
+										<Offset>
+											<AbsDimension x="13" y="-36" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Layers>
+									<Layer>
+										<FontString name="$parentLabel" text="VUHDO_I18N_SPELL_SOURCE" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+										</FontString>
+									</Layer>
+								</Layers>
+							</Frame>
+
+							<CheckButton name="$parentMineCheckButton" text="VUHDO_I18N_MINE" inherits="VuhDoCheckButtonTemplate">
+								<Size>
+									<AbsDimension x="80" y="32" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentSourceLabel" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="-3" y="-4" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_lnfSetModel(self, "VUHDO_SPELL_ENTRY_MINE");
+										VUHDO_lnfCheckButtonOnLoad(self);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K782);
+
+										self:SetAttribute("custom_function_post", VUHDO_spellEntrySettingsChanged);
+									</OnLoad>
+								</Scripts>
+							</CheckButton>
+
+							<CheckButton name="$parentOthersCheckButton" text="VUHDO_I18N_OTHERS" inherits="VuhDoCheckButtonTemplate">
+								<Size>
+									<AbsDimension x="80" y="32" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentMineCheckButton" relativePoint="TOPRIGHT">
+										<Offset>
+											<AbsDimension x="8" y="0" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_lnfSetModel(self, "VUHDO_SPELL_ENTRY_OTHERS");
+										VUHDO_lnfCheckButtonOnLoad(self);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K761);
+
+										self:SetAttribute("custom_function_post", VUHDO_spellEntrySettingsChanged);
+									</OnLoad>
+								</Scripts>
+							</CheckButton>
+
+							<CheckButton name="$parentNameMatchCheckButton" text="VUHDO_I18N_MATCH_BY_NAME" inherits="VuhDoCheckButtonTemplate">
+								<Size>
+									<AbsDimension x="120" y="32" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentOthersCheckButton" relativePoint="TOPRIGHT">
+										<Offset>
+											<AbsDimension x="8" y="0" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_lnfSetModel(self, "VUHDO_SPELL_ENTRY_IS_NAME_MATCH");
+										VUHDO_lnfCheckButtonOnLoad(self);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K898);
+
+										self:SetAttribute("custom_function_post", VUHDO_spellEntrySettingsChanged);
+									</OnLoad>
+								</Scripts>
+							</CheckButton>
+
+							<Frame name="$parentDurationModeLabel" inherits="VuhDoLabelFrameTemplate">
+								<Size>
+									<AbsDimension x="200" y="18" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentSourceLabel" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="0" y="-38" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Layers>
+									<Layer>
+										<FontString name="$parentLabel" text="VUHDO_I18N_DURATION_MODE" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+										</FontString>
+									</Layer>
+								</Layers>
+							</Frame>
+
+							<Button name="$parentDurationModeCombo" inherits="VuhDoComboBoxTemplate">
+								<Size>
+									<AbsDimension x="150" y="24" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentDurationModeLabel" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="-3" y="-8" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_setComboModel(self, "VUHDO_SPELL_ENTRY_DURATION_MODE", VUHDO_SPELL_ENTRY_DURATION_MODE_COMBO_MODEL);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K931);
+
+										self:SetAttribute("custom_function_post", VUHDO_spellEntryDurationModeChanged);
+									</OnLoad>
+									<OnShow>
+										VUHDO_lnfPatchFont(self, "Text");
+										VUHDO_lnfComboBoxInitFromModel(self);
+									</OnShow>
+								</Scripts>
+							</Button>
+
+							<Frame name="$parentTimerThresholdSlider" inherits="VuhDoHSliderTemplate">
+								<Size>
+									<AbsDimension x="200" y="50" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentDurationModeCombo" relativePoint="TOPRIGHT">
+										<Offset>
+											<AbsDimension x="8" y="8" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_lnfSetModel(self, "VUHDO_SPELL_ENTRY_TIMER_THRESHOLD");
+										VUHDO_lnfSliderOnLoad(self, VUHDO_I18N_AURA_TIMER_THRESHOLD, 1, 30, " " .. VUHDO_I18N_SECS, 1);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K927);
+
+										self:SetAttribute("custom_function_post", VUHDO_spellEntrySettingsChanged);
+									</OnLoad>
+								</Scripts>
+							</Frame>
+
+							<Frame name="$parentColorLabel" inherits="VuhDoLabelFrameTemplate">
+								<Size>
+									<AbsDimension x="200" y="18" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentDurationModeCombo" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="3" y="-8" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Layers>
+									<Layer>
+										<FontString name="$parentLabel" text="VUHDO_I18N_COLOR_GLOW" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+										</FontString>
+									</Layer>
+								</Layers>
+							</Frame>
+
+							<CheckButton name="$parentColorIconCheckButton" text="VUHDO_I18N_COLOR_ICON" inherits="VuhDoCheckButtonTemplate">
+								<Size>
+									<AbsDimension x="100" y="32" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentColorLabel" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="-3" y="-4" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_lnfSetModel(self, "VUHDO_SPELL_ENTRY_COLOR_ICON");
+										VUHDO_lnfCheckButtonOnLoad(self);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K767);
+
+										self:SetAttribute("custom_function_post", VUHDO_spellEntrySettingsChanged);
+									</OnLoad>
+								</Scripts>
+							</CheckButton>
+
+							<Frame name="$parentColorIconTexture" inherits="VuhDoColorSwatchTexture">
+								<Size>
+									<AbsDimension x="80" y="28" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentColorIconCheckButton" relativePoint="TOPRIGHT">
+										<Offset>
+											<AbsDimension x="8" y="-2" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnMouseDown>
+										VUHDO_lnfColorSwatchShowColorPicker(self, button);
+									</OnMouseDown>
+									<OnLoad>
+										VUHDO_lnfSetModel(self, "VUHDO_SPELL_ENTRY_SETTINGS.COLOR_ICON_COLOR");
+										VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_COLOR_ICON, VUHDO_I18N_COLOR_ICON);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K768);
+										VUHDO_lnfAddConstraint(self, VUHDO_LF_CONSTRAINT_DISABLE, "VUHDO_SPELL_ENTRY_COLOR_ICON", false);
+
+										self:SetAttribute("forceShowColors", true);
+										self:SetAttribute("custom_function_post", VUHDO_spellEntrySettingsChanged);
+									</OnLoad>
+								</Scripts>
+							</Frame>
+
+							<Button name="$parentGlowStyleCombo" inherits="VuhDoComboBoxTemplate">
+								<Size>
+									<AbsDimension x="120" y="24" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentColorIconTexture" relativePoint="TOPRIGHT">
+										<Offset>
+											<AbsDimension x="16" y="0" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_setComboModel(self, "VUHDO_SPELL_ENTRY_GLOW_STYLE", VUHDO_GLOW_STYLE_COMBO_MODEL, VUHDO_I18N_GLOW_ICON);
+										self["isGlow"] = true;
+										self:SetAttribute("custom_function_post", VUHDO_spellEntrySettingsChanged);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K765);
+									</OnLoad>
+									<OnShow>
+										VUHDO_lnfPatchFont(self, "Text");
+										VUHDO_initGlowStyleComboModel();
+										VUHDO_lnfComboBoxInitFromModel(self);
+									</OnShow>
+								</Scripts>
+							</Button>
+
+							<Frame name="$parentGlowColorTexture" inherits="VuhDoColorSwatchTexture">
+								<Size>
+									<AbsDimension x="80" y="28" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentGlowStyleCombo" relativePoint="TOPRIGHT">
+										<Offset>
+											<AbsDimension x="16" y="0" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnMouseDown>
+										VUHDO_lnfColorSwatchShowColorPicker(self, button);
+									</OnMouseDown>
+									<OnLoad>
+										VUHDO_lnfSetModel(self, "VUHDO_SPELL_ENTRY_SETTINGS.GLOW_COLOR");
+										VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_GLOW_ICON, VUHDO_I18N_GLOW_ICON);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K766);
+										VUHDO_lnfAddConstraint(self, VUHDO_LF_CONSTRAINT_DISABLE, "VUHDO_SPELL_ENTRY_GLOW_STYLE", "none");
+
+										self:SetAttribute("forceShowColors", true);
+										self:SetAttribute("custom_function_post", VUHDO_spellEntrySettingsChanged);
+									</OnLoad>
+								</Scripts>
+							</Frame>
+
+							<Frame name="$parentOverridesLabel" inherits="VuhDoLabelFrameTemplate">
+								<Size>
+									<AbsDimension x="200" y="18" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentColorIconCheckButton" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="3" y="-8" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Layers>
+									<Layer>
+										<FontString name="$parentLabel" text="VUHDO_I18N_DISPLAY_OVERRIDES" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+										</FontString>
+									</Layer>
+								</Layers>
+							</Frame>
+
+							<CheckButton name="$parentShowTimerTriState" text="VUHDO_I18N_SHOW_TIMER" inherits="VuhDoTriStateCheckButtonTemplate">
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentOverridesLabel" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="-3" y="-4" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_lnfSetRadioModel(self, "VUHDO_SPELL_ENTRY_SHOW_TIMER", { VUHDO_I18N_ON, VUHDO_I18N_DEFAULT, VUHDO_I18N_OFF });
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K769);
+
+										self:SetAttribute("custom_function_post", VUHDO_spellEntrySettingsChanged);
+									</OnLoad>
+								</Scripts>
+							</CheckButton>
+
+							<CheckButton name="$parentShowStacksTriState" text="VUHDO_I18N_SHOW_STACKS" inherits="VuhDoTriStateCheckButtonTemplate">
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentShowTimerTriState" relativePoint="TOPRIGHT">
+										<Offset>
+											<AbsDimension x="8" y="0" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_lnfSetRadioModel(self, "VUHDO_SPELL_ENTRY_SHOW_STACKS", { VUHDO_I18N_ON, VUHDO_I18N_DEFAULT, VUHDO_I18N_OFF });
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K770);
+
+										self:SetAttribute("custom_function_post", VUHDO_spellEntrySettingsChanged);
+									</OnLoad>
+								</Scripts>
+							</CheckButton>
+
+							<CheckButton name="$parentShowClockTriState" text="VUHDO_I18N_SHOW_CLOCK" inherits="VuhDoTriStateCheckButtonTemplate">
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentShowStacksTriState" relativePoint="TOPRIGHT">
+										<Offset>
+											<AbsDimension x="8" y="0" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_lnfSetRadioModel(self, "VUHDO_SPELL_ENTRY_SHOW_CLOCK", { VUHDO_I18N_ON, VUHDO_I18N_DEFAULT, VUHDO_I18N_OFF });
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K771);
+
+										self:SetAttribute("custom_function_post", VUHDO_spellEntrySettingsChanged);
+									</OnLoad>
+								</Scripts>
+							</CheckButton>
+
+							<CheckButton name="$parentColorOnPandemicTriState" text="VUHDO_I18N_COLOR_ON_PANDEMIC" inherits="VuhDoTriStateCheckButtonTemplate">
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentShowTimerTriState" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="0" y="-4" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_lnfSetRadioModel(self, "VUHDO_SPELL_ENTRY_COLOR_ON_PANDEMIC", { VUHDO_I18N_ON, VUHDO_I18N_DEFAULT, VUHDO_I18N_OFF });
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K899);
+
+										self:SetAttribute("custom_function_post", VUHDO_spellEntrySettingsChanged);
+									</OnLoad>
+								</Scripts>
+							</CheckButton>
+
+							<CheckButton name="$parentFlashOnPandemicTriState" text="VUHDO_I18N_FLASH_ON_PANDEMIC" inherits="VuhDoTriStateCheckButtonTemplate">
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentColorOnPandemicTriState" relativePoint="TOPRIGHT">
+										<Offset>
+											<AbsDimension x="8" y="0" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_lnfSetRadioModel(self, "VUHDO_SPELL_ENTRY_FLASH_ON_PANDEMIC", { VUHDO_I18N_ON, VUHDO_I18N_DEFAULT, VUHDO_I18N_OFF });
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K901);
+
+										self:SetAttribute("custom_function_post", VUHDO_spellEntrySettingsChanged);
+									</OnLoad>
+								</Scripts>
+							</CheckButton>
+
+							<Frame name="$parentPandemicColorTexture" inherits="VuhDoColorSwatchTexture">
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentFlashOnPandemicTriState" relativePoint="TOPRIGHT">
+										<Offset>
+											<AbsDimension x="8" y="0" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_lnfSetModel(self, "VUHDO_SPELL_ENTRY_SETTINGS.PANDEMIC_COLOR");
+										VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_PANDEMIC, VUHDO_I18N_PANDEMIC);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K902);
+
+										self:SetAttribute("forceShowColors", true);
+										self:SetAttribute("custom_function_post", VUHDO_spellEntrySettingsChanged);
+									</OnLoad>
+								</Scripts>
+							</Frame>
+
+							<Frame name="$parentSoundsLabel" inherits="VuhDoLabelFrameTemplate">
+								<Size>
+									<AbsDimension x="200" y="18" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentColorOnPandemicTriState" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="3" y="-8" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Layers>
+									<Layer>
+										<FontString name="$parentLabel" text="VUHDO_I18N_SOUNDS" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+										</FontString>
+									</Layer>
+								</Layers>
+							</Frame>
+
+							<Frame name="$parentSoundAddedLabel" inherits="VuhDoLabelFrameTemplate">
+								<Size>
+									<AbsDimension x="150" y="18" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentSoundsLabel" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="0" y="-4" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Layers>
+									<Layer>
+										<FontString name="$parentLabel" text="VUHDO_I18N_AURA_SOUND_ADDED" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+										</FontString>
+									</Layer>
+								</Layers>
+							</Frame>
+
+							<Button name="$parentSoundAddedCombo" inherits="VuhDoScrollComboBoxResizeableTemplate">
+								<Size>
+									<AbsDimension x="150" y="24" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentSoundAddedLabel" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="-3" y="-2" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_initResizeableScrollCombo(self);
+
+										VUHDO_setComboModel(self, "VUHDO_SPELL_ENTRY_SOUND_ADDED", VUHDO_SPELL_ENTRY_SOUND_COMBO_MODEL);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K940);
+
+										self:SetAttribute("custom_function", VUHDO_spellEntrySettingsSoundPreview);
+										self:SetAttribute("custom_function_post", VUHDO_spellEntrySettingsChanged);
+									</OnLoad>
+									<OnShow>
+										VUHDO_lnfPatchFont(self, "Text");
+										VUHDO_lnfComboBoxInitFromModel(self);
+									</OnShow>
+								</Scripts>
+							</Button>
+
+							<Frame name="$parentSoundStacksLabel" inherits="VuhDoLabelFrameTemplate">
+								<Size>
+									<AbsDimension x="150" y="18" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentSoundAddedLabel" relativePoint="TOPRIGHT">
+										<Offset>
+											<AbsDimension x="8" y="0" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Layers>
+									<Layer>
+										<FontString name="$parentLabel" text="VUHDO_I18N_AURA_SOUND_STACKS" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+										</FontString>
+									</Layer>
+								</Layers>
+							</Frame>
+
+							<Button name="$parentSoundStacksCombo" inherits="VuhDoScrollComboBoxResizeableTemplate">
+								<Size>
+									<AbsDimension x="150" y="24" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentSoundStacksLabel" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="-3" y="-2" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_initResizeableScrollCombo(self);
+
+										VUHDO_setComboModel(self, "VUHDO_SPELL_ENTRY_SOUND_STACKS", VUHDO_SPELL_ENTRY_SOUND_COMBO_MODEL);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K940);
+
+										self:SetAttribute("custom_function", VUHDO_spellEntrySettingsSoundPreview);
+										self:SetAttribute("custom_function_post", VUHDO_spellEntrySettingsChanged);
+									</OnLoad>
+									<OnShow>
+										VUHDO_lnfPatchFont(self, "Text");
+										VUHDO_lnfComboBoxInitFromModel(self);
+									</OnShow>
+								</Scripts>
+							</Button>
+
+							<Frame name="$parentSoundRemovedLabel" inherits="VuhDoLabelFrameTemplate">
+								<Size>
+									<AbsDimension x="150" y="18" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentSoundStacksLabel" relativePoint="TOPRIGHT">
+										<Offset>
+											<AbsDimension x="8" y="0" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Layers>
+									<Layer>
+										<FontString name="$parentLabel" text="VUHDO_I18N_AURA_SOUND_REMOVED" justifyH="LEFT" inherits="VuDoDefaultFontTemplate">
+										</FontString>
+									</Layer>
+								</Layers>
+							</Frame>
+
+							<Button name="$parentSoundRemovedCombo" inherits="VuhDoScrollComboBoxResizeableTemplate">
+								<Size>
+									<AbsDimension x="150" y="24" />
+								</Size>
+								<Anchors>
+									<Anchor point="TOPLEFT" relativeTo="$parentSoundRemovedLabel" relativePoint="BOTTOMLEFT">
+										<Offset>
+											<AbsDimension x="-3" y="-2" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnLoad>
+										VUHDO_initResizeableScrollCombo(self);
+
+										VUHDO_setComboModel(self, "VUHDO_SPELL_ENTRY_SOUND_REMOVED", VUHDO_SPELL_ENTRY_SOUND_COMBO_MODEL);
+										VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K940);
+
+										self:SetAttribute("custom_function", VUHDO_spellEntrySettingsSoundPreview);
+										self:SetAttribute("custom_function_post", VUHDO_spellEntrySettingsChanged);
+									</OnLoad>
+									<OnShow>
+										VUHDO_lnfPatchFont(self, "Text");
+										VUHDO_lnfComboBoxInitFromModel(self);
+									</OnShow>
+								</Scripts>
+							</Button>
+
+							<Button name="$parentOkayButton" inherits="VuhDoOkayButtonTemplate">
+								<Anchors>
+									<Anchor point="BOTTOMRIGHT">
+										<Offset>
+											<AbsDimension x="-13" y="15" />
+										</Offset>
+									</Anchor>
+								</Anchors>
+								<Scripts>
+									<OnClick>
+										VUHDO_spellEntrySettingsOkayClicked(self);
+									</OnClick>
+								</Scripts>
+							</Button>
+
+						</Frames>
+					</Frame>
+				</Frames>
+				<Scripts>
+					<OnLoad>
+						self:SetScript("OnKeyDown", function(anInstance, aKey)
+							if aKey == "ESCAPE" then
+								self:Hide();
+							end
+						end);
+					</OnLoad>
+				</Scripts>
+			</Frame>
+
+			<Button name="$parentBackButton" inherits="VuhDoBackButtonTemplate">
+				<Anchors>
+					<Anchor point="BOTTOMRIGHT">
+						<Offset>
+							<AbsDimension x="205" y="-90" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnClick>VUHDO_auraGroupsBackButtonClicked(self:GetParent())</OnClick>
+					<OnLoad>
+						VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K478);
+					</OnLoad>
+				</Scripts>
+			</Button>
+
+		</Frames>
+	</Frame>
+</Ui>

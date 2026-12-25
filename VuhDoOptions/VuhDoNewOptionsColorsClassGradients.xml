@@ -1,0 +1,535 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+<Script file="VuhDoNewOptionsColorsClassGradients.lua" />
+
+	<Frame name="VuhDoNewOptionsColorsClassGradientsTemplate" virtual="true">
+		<Frames>
+			<Frame name="$parentClassColorsPanel" inherits="VuhDoPanelTemplate">
+				<Size>
+					<AbsDimension x="448" y="342" />
+				</Size>
+				<Anchors>
+					<Anchor point="TOPLEFT">
+						<Offset>
+							<AbsDimension x="12" y="-12" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Frames>
+					<CheckButton name="$parentClassGradientCheckButton" text="VUHDO_I18N_ENABLE" inherits="VuhDoCheckButtonTemplate">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="13" y="-301" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.isClassGradient");
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K785);
+							</OnLoad>
+						</Scripts>
+					</CheckButton>
+
+					<Frame name="$parentGradientTitleLabel" inherits="VuhDoLabelFrameTemplate">
+						<Layers>
+							<Layer>
+								<FontString name="$parentLabel" text="VUHDO_I18N_CLASS_GRADIENT_COLORS" inherits="VuDoDefaultTitleFontTemplate">
+								</FontString>
+							</Layer>
+						</Layers>
+					</Frame>
+
+					<Frame name="$parentWarriorsMinTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="13" y="-35" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##20.min");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_WARRIORS, VUHDO_I18N_WARRIORS);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K786);
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentWarriorsMaxTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="119" y="-35" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##20.max");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_WARRIORS, VUHDO_I18N_WARRIORS);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K787);
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentWarlocksMinTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="225" y="-35" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##25.min");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_WARLOCKS, VUHDO_I18N_WARLOCKS);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K788);
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentWarlocksMaxTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="331" y="-35" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##25.max");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_WARLOCKS, VUHDO_I18N_WARLOCKS);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K789);
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentRoguesMinTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="13" y="-73" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##21.min");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_ROGUES, VUHDO_I18N_ROGUES);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K790);
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentRoguesMaxTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="119" y="-73" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##21.max");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_ROGUES, VUHDO_I18N_ROGUES);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K791);
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentShamansMinTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="225" y="-73" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##26.min");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_SHAMANS, VUHDO_I18N_SHAMANS);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K792);
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentShamansMaxTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="331" y="-73" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##26.max");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_SHAMANS, VUHDO_I18N_SHAMANS);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K793);
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentHuntersMinTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="13" y="-111" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##22.min");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_HUNTERS, VUHDO_I18N_HUNTERS);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K794);
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentHuntersMaxTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="119" y="-111" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##22.max");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_HUNTERS, VUHDO_I18N_HUNTERS);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K795);
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentDruidsMinTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="225" y="-111" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##27.min");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_DRUIDS, VUHDO_I18N_DRUIDS);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K796);
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentDruidsMaxTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="331" y="-111" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##27.max");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_DRUIDS, VUHDO_I18N_DRUIDS);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K797);
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+
+					<Frame name="$parentPaladinMinTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="13" y="-149" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##23.min");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_PALADINS, VUHDO_I18N_PALADINS);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K798);
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentPaladinMaxTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="119" y="-149" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##23.max");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_PALADINS, VUHDO_I18N_PALADINS);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K799);
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentPriestsMinTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="225" y="-149" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##28.min");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_PRIESTS, VUHDO_I18N_PRIESTS);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K800);
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentPriestsMaxTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="331" y="-149" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##28.max");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_PRIESTS, VUHDO_I18N_PRIESTS);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K801);
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentMagesMinTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="13" y="-187" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##24.min");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_MAGES, VUHDO_I18N_MAGES);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K802);
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentMagesMaxTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="119" y="-187" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##24.max");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_MAGES, VUHDO_I18N_MAGES);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K803);
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentDeathKnightsMinTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="225" y="-187" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##29.min");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_DEATH_KNIGHT, VUHDO_I18N_DEATH_KNIGHT);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K804);
+								if not VUHDO_flavorHasClass(VUHDO_ID_DEATH_KNIGHT) then self:Hide(); end
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentDeathKnightsMaxTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="331" y="-187" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##29.max");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_DEATH_KNIGHT, VUHDO_I18N_DEATH_KNIGHT);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K805);
+								if not VUHDO_flavorHasClass(VUHDO_ID_DEATH_KNIGHT) then self:Hide(); end
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentMonksMinTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="13" y="-225" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##30.min");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_MONKS, VUHDO_I18N_MONKS);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K806);
+								if not VUHDO_flavorHasClass(VUHDO_ID_MONKS) then self:Hide(); end
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentMonksMaxTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="119" y="-225" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##30.max");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_MONKS, VUHDO_I18N_MONKS);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K807);
+								if not VUHDO_flavorHasClass(VUHDO_ID_MONKS) then self:Hide(); end
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentDemonHuntersMinTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="225" y="-225" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##31.min");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_DEMON_HUNTERS, VUHDO_I18N_DEMON_HUNTERS);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K808);
+								if not VUHDO_flavorHasClass(VUHDO_ID_DEMON_HUNTERS) then self:Hide(); end
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentDemonHuntersMaxTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="331" y="-225" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##31.max");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_DEMON_HUNTERS, VUHDO_I18N_DEMON_HUNTERS);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K809);
+								if not VUHDO_flavorHasClass(VUHDO_ID_DEMON_HUNTERS) then self:Hide(); end
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentEvokersMinTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="13" y="-263" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##32.min");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_EVOKERS, VUHDO_I18N_EVOKERS);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K810);
+								if not VUHDO_flavorHasClass(VUHDO_ID_EVOKERS) then self:Hide(); end
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentEvokersMaxTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="119" y="-263" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##32.max");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_EVOKERS, VUHDO_I18N_EVOKERS);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K811);
+								if not VUHDO_flavorHasClass(VUHDO_ID_EVOKERS) then self:Hide(); end
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentPetsMinTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="225" y="-263" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##40.min");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_PETS, VUHDO_I18N_PETS);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K812);
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+					<Frame name="$parentPetsMaxTexture" inherits="VuhDoColorSwatchTexture">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="331" y="-263" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_USER_CLASS_GRADIENT_COLORS.##40.max");
+								VUHDO_lnfInitColorSwatch(self, VUHDO_I18N_PETS, VUHDO_I18N_PETS);
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT.K813);
+							</OnLoad>
+						</Scripts>
+					</Frame>
+
+				</Frames>
+
+			</Frame>
+
+		</Frames>
+	</Frame>
+</Ui>
